@@ -1,19 +1,52 @@
-# Smart Pellet Hopper for Home Assistant
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/docs/smart-pellet-hopper.png" width="100%" alt="An ESP32-C6 measures the pellet level in a hopper and sends it to Home Assistant over Zigbee.">
+</p>
 
-Smart Pellet Hopper uses an existing distance sensor to estimate how much fuel is left in a hopper. It creates two Home Assistant sensors.
+<h1 align="center">Smart pellet hopper for Home Assistant</h1>
+
+<p align="center"><em>Turn a distance reading into a fill percentage and liters of pellets remaining.</em></p>
+
+<p align="center">
+  <a href="https://github.com/VincentCATILLON/ha-smart-pellet-hopper/releases/latest"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/ha-smart-pellet-hopper?label=Home%20Assistant&amp;color=0079A8"></a>
+  <a href="https://github.com/VincentCATILLON/ha-smart-pellet-hopper/actions/workflows/validate.yml"><img alt="HACS and Hassfest validation" src="https://github.com/VincentCATILLON/ha-smart-pellet-hopper/actions/workflows/validate.yml/badge.svg?branch=main"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#supported-hopper-shapes">Hopper shapes</a> ·
+  <a href="#configure">Configuration</a> ·
+  <a href="#development-and-releases">Development</a>
+</p>
+
+## Overview
+
+Smart Pellet Hopper uses an existing distance sensor in Home Assistant to estimate how much fuel is left. The helper adds two sensors and leaves the original distance reading available.
+
+| Sensor | Unit | Example |
+| --- | --- | --- |
+| Fill level | Percent | 65% |
+| Remaining volume | Liters | 7.80 L |
+
+The source sensor must report distances in `mm`, `cm`, `m`, `in` or `ft`. If you need a sensor, the [Smart pellet hopper hardware guide](https://github.com/VincentCATILLON/smart-pellet-hopper#hardware) covers the ESP32-C6, enclosure and wiring.
+
+<details>
+<summary>How the helper filters small fluctuations</summary>
 
 - **Fill level** in whole percentages. To avoid flicker near a rounding boundary, 42% changes to 43% at 42.7% and back at 42.3%.
 - **Remaining volume** in liters, with two decimal places. Changes below 0.4 L (or 1% of capacity for smaller hoppers) accumulate relative to the last published value. Empty and full readings update immediately.
 
-The original distance remains available on the source entity. Supported units are `mm`, `cm`, `m`, `in`, and `ft`.
+</details>
 
-For the ESP32-C6 sensor, enclosure and Zigbee2MQTT converter, see [Smart Pellet Hopper](https://github.com/VincentCATILLON/smart-pellet-hopper).
+## Getting started
 
-## Install with HACS
+### Install with HACS
 
 With [HACS](https://www.hacs.xyz/docs/use/) installed, open Smart Pellet Hopper in your Home Assistant instance.
 
-[![Open Smart Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-smart-pellet-hopper&category=integration)
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&amp;repository=ha-smart-pellet-hopper&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Smart Pellet Hopper in HACS"></a>
+</p>
 
 1. Confirm the repository if prompted, then select **Download** in HACS.
 2. Restart Home Assistant.
@@ -21,7 +54,7 @@ With [HACS](https://www.hacs.xyz/docs/use/) installed, open Smart Pellet Hopper 
 
 If the button does not open your instance, add `https://github.com/VincentCATILLON/ha-smart-pellet-hopper` as a custom repository of type **Integration** in HACS.
 
-## Manual installation
+### Manual installation
 
 1. Extract the [integration ZIP](https://github.com/VincentCATILLON/ha-smart-pellet-hopper/releases/latest) into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
 2. Restart Home Assistant.
@@ -53,19 +86,9 @@ Take both height measurements vertically. They add up to the usable height. The 
 
 To change the measurements later, open the integration menu and choose **Reconfigure**.
 
-## Example
+### Example
 
 With a **30 cm** width, a **10 cm** straight section, and a **10 cm** pointed section, the hopper holds **12 L** when full. At the start of the slope, it holds **3 L**, or **25%** of its capacity.
-
-## Extend the geometry
-
-The pure functions in [`geometry.py`](custom_components/pellet_hopper/geometry.py) return liters. Use `get_total_capacity` for the full volume, `get_empty_capacity` for the space above the pellets, and `get_computed_capacity` to subtract the empty volume from the total.
-
-When adding a member to `HopperShape`, provide its volume calculation in the `match` in `_volume_below` and update the configuration form. From this directory, run the following command with mypy installed. The `assert_never` branch makes mypy reject any enum member missing from the geometry calculation.
-
-```sh
-python -m mypy --strict --follow-imports=skip custom_components/pellet_hopper/geometry.py
-```
 
 ## Development and releases
 
@@ -75,3 +98,17 @@ Run `python3 tools/release.py package` to test and build the installation ZIP an
 Once main is published and HACS and Hassfest pass, run `python3 tools/release.py release` from a clean checkout with an authenticated GitHub CLI to publish the version tag and assets.
 
 HACS uses the numeric release tag (e.g. `0.3.5`). The corresponding named tag (`ha-smart-pellet-hopper@0.3.5`) points to the same commit.
+
+### Extend the geometry
+
+The pure functions in [`geometry.py`](custom_components/pellet_hopper/geometry.py) return liters. Use `get_total_capacity` for the full volume, `get_empty_capacity` for the space above the pellets, and `get_computed_capacity` to subtract the empty volume from the total.
+
+When adding a member to `HopperShape`, provide its volume calculation in the `match` in `_volume_below` and update the configuration form. From this directory, run the following command with mypy installed. The `assert_never` branch makes mypy reject any enum member missing from the geometry calculation.
+
+```sh
+python -m mypy --strict --follow-imports=skip custom_components/pellet_hopper/geometry.py
+```
+
+## License
+
+[MIT License](LICENSE) © 2026 Vincent Catillon.

@@ -97,7 +97,7 @@ Update the integration manifest version and [changelog](CHANGELOG.md) together.
 Run `python3 tools/release.py package` to test and build the installation ZIP and checksums.
 Once main is published and HACS and Hassfest pass, run `python3 tools/release.py release` from a clean checkout with an authenticated GitHub CLI to publish the version tag and assets.
 
-HACS uses the numeric release tag (e.g. `0.3.5`). The corresponding named tag (`ha-smart-pellet-hopper@0.3.5`) points to the same commit.
+Each release uses a single numeric tag for HACS. For example, `0.3.5` is published as **Smart Pellet Hopper for Home Assistant v0.3.5** with the archive `ha-smart-pellet-hopper-0.3.5.zip`.
 
 ### Extend the geometry
 

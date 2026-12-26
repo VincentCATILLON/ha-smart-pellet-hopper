@@ -61,14 +61,8 @@ def main():
         if (git("branch", "--show-current") != "main" or git("status", "--porcelain")
                 or git("ls-remote", "origin", "refs/heads/main").split()[0] != commit):
             parser.error("Publish from clean main synchronized with origin/main")
-        tag = f"ha-smart-pellet-hopper@{version}"
-        if not git("tag", "--list", tag):
-            run("git", "tag", "-a", tag, commit, "-m", f"Smart Pellet Hopper {version}")
-        if git("rev-parse", tag + "^{commit}") != commit:
-            parser.error("Named tag already points to another commit")
-        run("git", "push", "origin", f"refs/tags/{tag}")
         run("gh", "release", "create", version, "--repo", REPO, "--target", commit,
-            "--title", f"Smart Pellet Hopper {version}", "--notes", body, *assets)
+            "--title", f"Smart Pellet Hopper for Home Assistant v{version}", "--notes", body, *assets)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# Pellet Hopper for Home Assistant
+# Smart Pellet Hopper for Home Assistant
 
-Pellet Hopper uses an existing distance sensor to estimate how much fuel is left in a hopper. It creates two Home Assistant sensors.
+Smart Pellet Hopper uses an existing distance sensor to estimate how much fuel is left in a hopper. It creates two Home Assistant sensors.
 
 - **Fill level** in whole percentages. To avoid flicker near a rounding boundary, 42% changes to 43% at 42.7% and back at 42.3%.
 - **Remaining volume** in liters, with two decimal places. Changes below 0.4 L (or 1% of capacity for smaller hoppers) accumulate relative to the last published value. Empty and full readings update immediately.
@@ -11,21 +11,21 @@ For the ESP32-C6 sensor, enclosure and Zigbee2MQTT converter, see [Smart Pellet 
 
 ## Install with HACS
 
-With [HACS](https://www.hacs.xyz/docs/use/) installed, open Pellet Hopper in your Home Assistant instance.
+With [HACS](https://www.hacs.xyz/docs/use/) installed, open Smart Pellet Hopper in your Home Assistant instance.
 
-[![Open Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration)
+[![Open Smart Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-smart-pellet-hopper&category=integration)
 
 1. Confirm the repository if prompted, then select **Download** in HACS.
 2. Restart Home Assistant.
-3. Go to **Settings → Devices & services → Helpers → Create helper** and select **Pellet Hopper**.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and select **Smart Pellet Hopper**.
 
-If the button does not open your instance, add `https://github.com/VincentCATILLON/ha-pellet-hopper` as a custom repository of type **Integration** in HACS.
+If the button does not open your instance, add `https://github.com/VincentCATILLON/ha-smart-pellet-hopper` as a custom repository of type **Integration** in HACS.
 
 ## Manual installation
 
-1. Extract the [integration ZIP](https://github.com/VincentCATILLON/ha-pellet-hopper/releases/latest) into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
+1. Extract the [integration ZIP](https://github.com/VincentCATILLON/ha-smart-pellet-hopper/releases/latest) into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
 2. Restart Home Assistant.
-3. Go to **Settings → Devices & services → Helpers → Create helper** and search for **Pellet Hopper**.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and search for **Smart Pellet Hopper**.
 
 ## Supported hopper shapes
 
@@ -35,7 +35,7 @@ Home Assistant subtracts the measured gap from the usable height. It then calcul
 | :---: | --- | --- |
 | <img src="docs/hopper-pointed.svg" width="64" height="64" alt="Square hopper with a pointed bottom"> | Square top, pointed bottom | Available in the setup wizard |
 
-**Missing your hopper shape?** [Open an issue](https://github.com/VincentCATILLON/ha-pellet-hopper/issues/new) with a sketch and the interior dimensions, or [follow the geometry guide](#extend-the-geometry) and submit a pull request to add support.
+**Missing your hopper shape?** [Open an issue](https://github.com/VincentCATILLON/ha-smart-pellet-hopper/issues/new) with a sketch and the interior dimensions, or [follow the geometry guide](#extend-the-geometry) and submit a pull request to add support.
 
 Existing flat-bottom configurations still work. An uneven pile can affect accuracy because the sensor measures near the center.
 
@@ -73,3 +73,5 @@ Run `python3 -B -m unittest discover -s tests` with Python 3.11 or later.
 Update the integration manifest version and [changelog](CHANGELOG.md) together.
 Run `python3 tools/release.py package` to test and build the installation ZIP and checksums.
 Once main is published and HACS and Hassfest pass, run `python3 tools/release.py release` from a clean checkout with an authenticated GitHub CLI to publish the version tag and assets.
+
+HACS uses the numeric release tag (e.g. `0.3.5`). The corresponding named tag (`ha-smart-pellet-hopper@0.3.5`) points to the same commit.

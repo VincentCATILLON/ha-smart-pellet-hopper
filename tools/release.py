@@ -1,4 +1,4 @@
-"""Package or publish Pellet Hopper from its standalone repository."""
+"""Package or publish Smart Pellet Hopper from its standalone repository."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "VincentCATILLON/ha-pellet-hopper"
+REPO = "VincentCATILLON/ha-smart-pellet-hopper"
 
 
 def run(*args):
@@ -21,7 +21,7 @@ def git(*args):
 
 def ha_assets(folder, output, version):
     component = folder / "custom_components/pellet_hopper"
-    archive = output / f"pellet-hopper-{version}.zip"
+    archive = output / f"ha-smart-pellet-hopper-{version}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         if (folder / "LICENSE").is_file():
             z.write(folder / "LICENSE", "custom_components/pellet_hopper/LICENSE")
@@ -61,8 +61,14 @@ def main():
         if (git("branch", "--show-current") != "main" or git("status", "--porcelain")
                 or git("ls-remote", "origin", "refs/heads/main").split()[0] != commit):
             parser.error("Publish from clean main synchronized with origin/main")
+        tag = f"ha-smart-pellet-hopper@{version}"
+        if not git("tag", "--list", tag):
+            run("git", "tag", "-a", tag, commit, "-m", f"Smart Pellet Hopper {version}")
+        if git("rev-parse", tag + "^{commit}") != commit:
+            parser.error("Named tag already points to another commit")
+        run("git", "push", "origin", f"refs/tags/{tag}")
         run("gh", "release", "create", version, "--repo", REPO, "--target", commit,
-            "--title", f"Pellet Hopper {version}", "--notes", body, *assets)
+            "--title", f"Smart Pellet Hopper {version}", "--notes", body, *assets)
 
 
 if __name__ == "__main__":

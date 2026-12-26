@@ -1,4 +1,4 @@
-"""Configuration keys for Pellet Hopper."""
+"""Configuration keys for Smart Pellet Hopper."""
 
 DOMAIN = "pellet_hopper"
 SOURCE = "source"

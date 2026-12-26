@@ -1,5 +1,9 @@
 # Home Assistant
 
+## 0.3.5
+
+Rename the integration to Smart Pellet Hopper and update the HACS repository and documentation links. Existing configurations keep the same integration domain.
+
 ## 0.3.4
 
 Add HACS distribution metadata, local hopper icons and installation instructions.

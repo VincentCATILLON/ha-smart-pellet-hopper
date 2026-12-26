@@ -1,4 +1,4 @@
-"""Set up Pellet Hopper configuration entries."""
+"""Set up Smart Pellet Hopper configuration entries."""
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform

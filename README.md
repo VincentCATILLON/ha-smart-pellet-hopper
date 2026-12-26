@@ -3,15 +3,15 @@
 Pellet Hopper uses an existing distance sensor to estimate how much fuel is left in a hopper. It creates two Home Assistant sensors.
 
 - **Fill level** in whole percentages. To avoid flicker near a rounding boundary, 42% changes to 43% at 42.7% and back at 42.3%.
-- **Remaining volume** in liters
+- **Remaining volume** in liters, with two decimal places. Changes below 0.4 L (or 1% of capacity for smaller hoppers) accumulate relative to the last published value. Empty and full readings update immediately.
 
 The original distance remains available on the source entity. Supported units are `mm`, `cm`, `m`, `in`, and `ft`.
 
 ## Install
 
-1. Copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
+1. Extract the release ZIP into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
 2. Restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration** and search for **Pellet Hopper**.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and search for **Pellet Hopper**.
 
 ## Configure
 

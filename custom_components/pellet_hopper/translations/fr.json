@@ -3,40 +3,68 @@
     "step": {
       "user": {
         "title": "Configurer une trémie à granulés",
-        "description": "![Coupe de la trémie]({diagram})\n\nLe trait turquoise en pointillés indique le niveau plein. La hauteur utile est égale à B + C.",
         "data": {
           "name": "Nom de la trémie",
-          "source": "Capteur de distance",
-          "shape": "Format de trémie",
-          "width_cm": "A · Largeur intérieure (cm)",
-          "straight_height_cm": "B · Hauteur de la partie droite (cm)",
-          "taper_height_cm": "C · Hauteur de la partie en pointe (cm)",
-          "offset_cm": "D · Décalage du capteur (cm)"
+          "source": "Capteur de distance"
         },
-        "data_description": {
-          "width_cm": "Mesurez un côté du carré dans la partie droite.",
-          "straight_height_cm": "Mesurez du niveau plein au début de la pente.",
-          "taper_height_cm": "Mesurez verticalement du début de la pente au fond, le long de l’axe du capteur.",
-          "offset_cm": "Saisissez la hauteur du capteur par rapport au niveau plein. Par exemple, indiquez 5 pour un capteur situé 5 cm au-dessus, −5 pour 5 cm en dessous. Par défaut, le décalage est de 0 cm."
+        "sections": {
+          "hopper_type": {
+            "name": "Type de la trémie",
+            "data": {
+              "shape": "Format de trémie"
+            },
+            "data_description": {
+              "shape": "![Coupe de la trémie]({diagram})\n\nLe trait turquoise en pointillés indique le niveau plein. La hauteur utile est égale à B + C."
+            }
+          },
+          "dimensions": {
+            "name": "Dimensions de la trémie",
+            "data": {
+              "width_cm": "A · Largeur intérieure (cm)",
+              "straight_height_cm": "B · Hauteur de la partie droite (cm)",
+              "taper_height_cm": "C · Hauteur de la partie en pointe (cm)",
+              "offset_cm": "D · Décalage du capteur (cm)"
+            },
+            "data_description": {
+              "width_cm": "Mesurez un côté du carré dans la partie droite.",
+              "straight_height_cm": "Mesurez du niveau plein au début de la pente.",
+              "taper_height_cm": "Mesurez verticalement du début de la pente au fond, le long de l’axe du capteur.",
+              "offset_cm": "Saisissez la hauteur du capteur par rapport au niveau plein. Par exemple, indiquez 5 pour un capteur situé 5 cm au-dessus, −5 pour 5 cm en dessous. Par défaut, le décalage est de 0 cm."
+            }
+          }
         }
       },
       "reconfigure": {
         "title": "Reconfigurer la trémie",
-        "description": "![Coupe de la trémie]({diagram})\n\nLe trait turquoise en pointillés indique le niveau plein. La hauteur utile est égale à B + C.",
         "data": {
           "name": "Nom de la trémie",
-          "source": "Capteur de distance",
-          "shape": "Format de trémie",
-          "width_cm": "A · Largeur intérieure (cm)",
-          "straight_height_cm": "B · Hauteur de la partie droite (cm)",
-          "taper_height_cm": "C · Hauteur de la partie en pointe (cm)",
-          "offset_cm": "D · Décalage du capteur (cm)"
+          "source": "Capteur de distance"
         },
-        "data_description": {
-          "width_cm": "Mesurez un côté du carré dans la partie droite.",
-          "straight_height_cm": "Mesurez du niveau plein au début de la pente.",
-          "taper_height_cm": "Mesurez verticalement du début de la pente au fond, le long de l’axe du capteur.",
-          "offset_cm": "Saisissez la hauteur du capteur par rapport au niveau plein. Par exemple, indiquez 5 pour un capteur situé 5 cm au-dessus, −5 pour 5 cm en dessous. Par défaut, le décalage est de 0 cm."
+        "sections": {
+          "hopper_type": {
+            "name": "Type de la trémie",
+            "data": {
+              "shape": "Format de trémie"
+            },
+            "data_description": {
+              "shape": "![Coupe de la trémie]({diagram})\n\nLe trait turquoise en pointillés indique le niveau plein. La hauteur utile est égale à B + C."
+            }
+          },
+          "dimensions": {
+            "name": "Dimensions de la trémie",
+            "data": {
+              "width_cm": "A · Largeur intérieure (cm)",
+              "straight_height_cm": "B · Hauteur de la partie droite (cm)",
+              "taper_height_cm": "C · Hauteur de la partie en pointe (cm)",
+              "offset_cm": "D · Décalage du capteur (cm)"
+            },
+            "data_description": {
+              "width_cm": "Mesurez un côté du carré dans la partie droite.",
+              "straight_height_cm": "Mesurez du niveau plein au début de la pente.",
+              "taper_height_cm": "Mesurez verticalement du début de la pente au fond, le long de l’axe du capteur.",
+              "offset_cm": "Saisissez la hauteur du capteur par rapport au niveau plein. Par exemple, indiquez 5 pour un capteur situé 5 cm au-dessus, −5 pour 5 cm en dessous. Par défaut, le décalage est de 0 cm."
+            }
+          }
         }
       }
     },

@@ -1,5 +1,10 @@
 # Home Assistant
 
+## 0.3.7-rc2
+
+- Group hopper type and dimensions into two expanded sections during setup and reconfiguration.
+- Show the diagram and measurement guide directly below the hopper shape selector.
+
 ## 0.3.7-rc1
 
 - Show a dimensioned hopper diagram in setup, reconfiguration and options.

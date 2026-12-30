@@ -10,6 +10,7 @@ from homeassistant import config_entries
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.selector import (
     EntitySelector,
     EntitySelectorConfig,
@@ -28,6 +29,9 @@ from .const import (
 )
 from .geometry import HopperShape
 
+
+HOPPER_TYPE = "hopper_type"
+DIMENSIONS = "dimensions"
 
 OFFSET_SELECTOR = NumberSelector(
     NumberSelectorConfig(step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="cm")
@@ -52,17 +56,18 @@ def _options(form, existing=None):
 
 def _entry_data(form):
     """Translate the measurements into the stored geometry."""
-    shape = HopperShape(form[SHAPE])
+    shape = HopperShape(form[HOPPER_TYPE][SHAPE])
+    dimensions = form[DIMENSIONS]
     match shape:
         case HopperShape.TAPERED_BOTTOM:
             return {
                 CONF_NAME: form[CONF_NAME],
                 SOURCE: form[SOURCE],
                 SHAPE: shape.value,
-                WIDTH: form[WIDTH],
-                DEPTH: form[WIDTH],
-                HEIGHT: form[STRAIGHT_HEIGHT] + form[TAPER_HEIGHT],
-                TAPER_HEIGHT: form[TAPER_HEIGHT],
+                WIDTH: dimensions[WIDTH],
+                DEPTH: dimensions[WIDTH],
+                HEIGHT: dimensions[STRAIGHT_HEIGHT] + dimensions[TAPER_HEIGHT],
+                TAPER_HEIGHT: dimensions[TAPER_HEIGHT],
                 BOTTOM_WIDTH: 0,
                 BOTTOM_DEPTH: 0,
             }
@@ -81,7 +86,7 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(
-                title=user_input[CONF_NAME], data=_entry_data(user_input), options=_options(user_input)
+                title=user_input[CONF_NAME], data=_entry_data(user_input), options=_options(user_input[DIMENSIONS])
             )
         return self.async_show_form(
             step_id="user", data_schema=self._schema(),
@@ -95,7 +100,7 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 entry,
                 title=user_input[CONF_NAME],
                 data_updates=_entry_data(user_input),
-                options=_options(user_input, entry.options),
+                options=_options(user_input[DIMENSIONS], entry.options),
             )
         taper_height = entry.data.get(TAPER_HEIGHT, 0)
         suggested = {**entry.data, **entry.options, STRAIGHT_HEIGHT: entry.data[HEIGHT] - taper_height}
@@ -104,18 +109,15 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reconfigure",
             description_placeholders=await _diagram(self.hass, suggested.get(SHAPE, HopperShape.TAPERED_BOTTOM)),
-            data_schema=self.add_suggested_values_to_schema(self._schema(), suggested),
+            data_schema=self._schema(suggested),
         )
 
-    @staticmethod
-    def _schema():
+    def _schema(self, suggested=None):
         dimension = NumberSelector(
             NumberSelectorConfig(min=0.1, step="any", mode=NumberSelectorMode.BOX,
                                  unit_of_measurement="cm")
         )
-        return vol.Schema({
-            vol.Required(CONF_NAME): TextSelector(),
-            vol.Required(SOURCE): EntitySelector(EntitySelectorConfig(domain="sensor")),
+        hopper_type = vol.Schema({
             vol.Required(SHAPE, default=HopperShape.TAPERED_BOTTOM.value): SelectSelector(
                 SelectSelectorConfig(
                     options=[shape.value for shape in HopperShape],
@@ -123,11 +125,24 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     translation_key=SHAPE,
                 )
             ),
+        })
+        dimensions = vol.Schema({
             vol.Required(WIDTH): dimension,
             vol.Required(STRAIGHT_HEIGHT): dimension,
             vol.Required(TAPER_HEIGHT): dimension,
             vol.Optional(OFFSET, default=0): OFFSET_SELECTOR,
         })
+        fields = vol.Schema({
+            vol.Required(CONF_NAME): TextSelector(),
+            vol.Required(SOURCE): EntitySelector(EntitySelectorConfig(domain="sensor")),
+            vol.Required(HOPPER_TYPE): section(
+                self.add_suggested_values_to_schema(hopper_type, suggested), {"collapsed": False}
+            ),
+            vol.Required(DIMENSIONS): section(
+                self.add_suggested_values_to_schema(dimensions, suggested), {"collapsed": False}
+            ),
+        })
+        return self.add_suggested_values_to_schema(fields, suggested)
 
 
 class PelletHopperOptionsFlow(config_entries.OptionsFlowWithReload):

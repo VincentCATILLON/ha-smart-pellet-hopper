@@ -16,7 +16,15 @@ class DiagramTest(unittest.TestCase):
             translations = json.loads(path.read_text())
             for flow, step in (("config", "user"), ("config", "reconfigure"), ("options", "init")):
                 form = translations[flow]["step"][step]
-                self.assertIn("]({diagram})", form["description"])
+                if flow == "config":
+                    sections = form["sections"]
+                    self.assertEqual(list(sections), ["hopper_type", "dimensions"])
+                    description = sections["hopper_type"]["data_description"]["shape"]
+                    self.assertNotIn("{diagram}", form.get("description", ""))
+                    form = sections["dimensions"]
+                else:
+                    description = form["description"]
+                self.assertIn("]({diagram})", description)
                 keys = ["width_cm", "straight_height_cm", "taper_height_cm", "offset_cm"]
                 for key, letter in zip(keys, "ABCD"):
                     if flow == "config" or letter == "D":

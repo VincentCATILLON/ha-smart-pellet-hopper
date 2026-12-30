@@ -1,9 +1,8 @@
 # Home Assistant
 
-## 0.4.0-rc1
+## 0.4.0
 
 - Replace the hopper icon with a pellet stove showing the flame and a graduated pellet reservoir. Both standard and high-resolution icons have transparent backgrounds.
-
 
 ## 0.3.7
 

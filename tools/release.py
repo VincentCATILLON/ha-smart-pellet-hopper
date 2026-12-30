@@ -26,7 +26,7 @@ def ha_assets(folder, output, version):
         if (folder / "LICENSE").is_file():
             z.write(folder / "LICENSE", "custom_components/pellet_hopper/LICENSE")
         for path in sorted(component.rglob("*")):
-            if path.is_file() and path.suffix in {".py", ".json", ".png"} and not path.is_symlink():
+            if path.is_file() and path.suffix in {".py", ".json", ".png", ".svg"} and not path.is_symlink():
                 z.write(path, path.relative_to(folder))
     with zipfile.ZipFile(archive) as z:
         if z.testzip() or json.loads(z.read("custom_components/pellet_hopper/manifest.json"))["version"] != version:
@@ -46,8 +46,8 @@ def main():
     args = parser.parse_args()
     manifest = ROOT / "custom_components/pellet_hopper/manifest.json"
     version = json.loads(manifest.read_text())["version"]
-    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
-        parser.error("Expected a numeric major.minor.patch version")
+    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+(?:-rc[1-9][0-9]*)?", version):
+        parser.error("Expected major.minor.patch with an optional -rcN suffix")
     notes = (ROOT / "CHANGELOG.md").read_text().split(f"## {version}\n", 1)
     if len(notes) != 2 or not (body := notes[1].split("\n## ", 1)[0].strip()):
         parser.error("Missing changelog entry")
@@ -61,8 +61,9 @@ def main():
         if (git("branch", "--show-current") != "main" or git("status", "--porcelain")
                 or git("ls-remote", "origin", "refs/heads/main").split()[0] != commit):
             parser.error("Publish from clean main synchronized with origin/main")
+        flags = ["--prerelease"] if "-rc" in version else []
         run("gh", "release", "create", version, "--repo", REPO, "--target", commit,
-            "--title", f"Smart Pellet Hopper for Home Assistant v{version}", "--notes", body, *assets)
+            "--title", f"Smart Pellet Hopper for Home Assistant v{version}", "--notes", body, *flags, *assets)
 
 
 if __name__ == "__main__":

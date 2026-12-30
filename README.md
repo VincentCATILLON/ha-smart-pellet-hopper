@@ -76,11 +76,14 @@ Existing flat-bottom configurations still work. An uneven pile can affect accura
 
 Select your distance entity and choose **Square top, pointed bottom**. Enter three interior measurements in centimeters.
 
+![Hopper cross section with dimensions A to D](custom_components/pellet_hopper/diagrams/tapered_bottom.svg)
+
 | Setting                 | Where to measure                                |
 | ----------------------- | ----------------------------------------------- |
-| Interior width          | Across one side of the square straight section  |
-| Straight section height | From the full level to where the slope starts   |
-| Pointed section height  | From the start of the slope down to the bottom  |
+| A · Interior width          | Across one side of the square straight section  |
+| B · Straight section height | From the full level to where the slope starts   |
+| C · Pointed section height  | From the start of the slope down to the bottom  |
+| D · Sensor offset | From the dashed full line up to the sensor (optional) |
 
 Take both height measurements vertically. They add up to the usable height. The model assumes the sensor points down and the square section tapers to a point.
 

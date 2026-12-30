@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="152" viewBox="0 0 360 152">
+  <title>Hopper section • A width, B height, D sensor offset</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#125675"/>
+    </marker>
+    <pattern id="pellets" width="27" height="17" patternUnits="userSpaceOnUse">
+      <path d="m4 5 6 2m7 6 6-3" stroke="#c48437" opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="152" rx="14" fill="#f2f8fb"/>
+  <path d="M80 60H260V133H80Z" fill="#c6ecf2"/>
+  <path d="M80 111Q125 112 170 100Q215 112 260 111V133H80Z" fill="#ffe2ae"/>
+  <path d="M80 111Q125 112 170 100Q215 112 260 111V133H80Z" fill="url(#pellets)"/>
+  <path d="M80 54V133H260V54" stroke="#143e56" stroke-width="4" stroke-linejoin="round" fill="none"/>
+  <path d="M80 60H260" stroke="#008794" stroke-width="2" stroke-dasharray="6 3"/>
+  <path d="M170 24 154 103H186Z" fill="#00a6b8" opacity=".18"/>
+  <rect x="151" y="9" width="38" height="13" rx="4" fill="#143e56"/>
+  <rect x="159" y="20" width="22" height="5" rx="2" fill="#008794"/>
+  <path d="M37 25H155M37 60H80M260 60H321M80 133H321" fill="none" stroke="#7394a6" stroke-dasharray="3 3"/>
+  <g stroke="#125675" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M83 82H257"/><path d="M295 60V133"/><path d="M61 25V60"/>
+  </g>
+  <g fill="#125675">
+    <circle cx="170" cy="82" r="13"/><circle cx="295" cy="96" r="13"/><circle cx="36" cy="42" r="13" fill="#995211"/>
+  </g>
+  <g text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="16">
+    <text x="170" y="88">A</text><text x="295" y="102">B</text><text x="36" y="48">D</text>
+  </g>
+</svg>

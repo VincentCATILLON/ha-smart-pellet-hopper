@@ -3,15 +3,15 @@
     "step": {
       "user": {
         "title": "Set up a pellet hopper",
-        "description": "Measure inside the hopper. The two heights add up to the total height.",
+        "description": "![Hopper cross section]({diagram})\n\nThe dashed teal line marks the full level.Usable height is B + C.",
         "data": {
           "name": "Hopper name",
           "source": "Distance sensor",
           "shape": "Hopper format",
-          "width_cm": "Interior width (cm)",
-          "straight_height_cm": "Straight section height (cm)",
-          "taper_height_cm": "Pointed section height (cm)",
-          "offset_cm": "Sensor offset (cm)"
+          "width_cm": "A · Interior width (cm)",
+          "straight_height_cm": "B · Straight section height (cm)",
+          "taper_height_cm": "C · Pointed section height (cm)",
+          "offset_cm": "D · Sensor offset (cm)"
         },
         "data_description": {
           "width_cm": "Measure one side of the square in the straight section.",
@@ -22,15 +22,15 @@
       },
       "reconfigure": {
         "title": "Reconfigure the pellet hopper",
-        "description": "Measure inside the hopper. The two heights add up to the total height.",
+        "description": "![Hopper cross section]({diagram})\n\nThe dashed teal line marks the full level.Usable height is B + C.",
         "data": {
           "name": "Hopper name",
           "source": "Distance sensor",
           "shape": "Hopper format",
-          "width_cm": "Interior width (cm)",
-          "straight_height_cm": "Straight section height (cm)",
-          "taper_height_cm": "Pointed section height (cm)",
-          "offset_cm": "Sensor offset (cm)"
+          "width_cm": "A · Interior width (cm)",
+          "straight_height_cm": "B · Straight section height (cm)",
+          "taper_height_cm": "C · Pointed section height (cm)",
+          "offset_cm": "D · Sensor offset (cm)"
         },
         "data_description": {
           "width_cm": "Measure one side of the square in the straight section.",
@@ -66,11 +66,12 @@
       "init": {
         "title": "Hopper options",
         "data": {
-          "offset_cm": "Sensor offset (cm)"
+          "offset_cm": "D · Sensor offset (cm)"
         },
         "data_description": {
           "offset_cm": "Enter the sensor height relative to the full level. Use 5 for a sensor 5 cm above it or −5 for 5 cm below it. Defaults to 0 cm."
-        }
+        },
+        "description": "![Hopper cross section]({diagram})\n\nThe dashed teal line marks the full level."
       }
     }
   }

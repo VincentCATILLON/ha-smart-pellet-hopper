@@ -1,5 +1,10 @@
 # Home Assistant
 
+## 0.3.7-rc1
+
+- Show a dimensioned hopper diagram in setup, reconfiguration and options.
+- Match labels A–D to the measurement fields in English and French. The diagrams are bundled for offline use.
+
 ## 0.3.6
 
 - Add an optional sensor offset in centimeters to setup, reconfiguration and hopper options. Saving options reloads both sensors.

@@ -1,10 +1,13 @@
 """Configure a pellet hopper from a distance entity."""
 
+from asyncio import Lock
+from pathlib import Path
 from typing import assert_never
 
 import voluptuous as vol
 
 from homeassistant import config_entries
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
@@ -29,6 +32,18 @@ from .geometry import HopperShape
 OFFSET_SELECTOR = NumberSelector(
     NumberSelectorConfig(step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="cm")
 )
+
+
+async def _diagram(hass, shape=HopperShape.TAPERED_BOTTOM):
+    """Serve bundled drawings even before the first entry exists."""
+    url = f"/{DOMAIN}/diagrams"
+    async with hass.data.setdefault(f"{DOMAIN}_diagram_lock", Lock()):
+        if url not in hass.data:
+            await hass.http.async_register_static_paths([
+                StaticPathConfig(url, str(Path(__file__).parent / "diagrams"), False)
+            ])
+            hass.data[url] = True
+    return {"diagram": f"{url}/{shape}.svg"}
 
 
 def _options(form, existing=None):
@@ -70,6 +85,7 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
         return self.async_show_form(
             step_id="user", data_schema=self._schema(),
+            description_placeholders=await _diagram(self.hass),
         )
 
     async def async_step_reconfigure(self, user_input=None):
@@ -87,6 +103,7 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             suggested.pop(TAPER_HEIGHT, None)
         return self.async_show_form(
             step_id="reconfigure",
+            description_placeholders=await _diagram(self.hass, suggested.get(SHAPE, HopperShape.TAPERED_BOTTOM)),
             data_schema=self.add_suggested_values_to_schema(self._schema(), suggested),
         )
 
@@ -124,5 +141,9 @@ class PelletHopperOptionsFlow(config_entries.OptionsFlowWithReload):
         offset = entry.options.get(OFFSET, entry.data.get(OFFSET, 0))
         return self.async_show_form(
             step_id="init",
+            description_placeholders=await _diagram(
+                self.hass, entry.data.get(SHAPE, HopperShape.TAPERED_BOTTOM)
+                if entry.data.get(TAPER_HEIGHT) else "flat"
+            ),
             data_schema=vol.Schema({vol.Optional(OFFSET, default=offset): OFFSET_SELECTOR}),
         )

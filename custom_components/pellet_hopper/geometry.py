@@ -16,7 +16,7 @@ class HopperGeometry:
     width: float
     depth: float
     height: float
-    offset: float
+    offset: float = 0
     taper_height: float = 0
     bottom_width: float = 0
     bottom_depth: float = 0

@@ -6,6 +6,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_NAME
+from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     EntitySelector,
     EntitySelectorConfig,
@@ -25,8 +26,17 @@ from .const import (
 from .geometry import HopperShape
 
 
+OFFSET_SELECTOR = NumberSelector(
+    NumberSelectorConfig(step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="cm")
+)
+
+
+def _options(form, existing=None):
+    return {**(existing or {}), OFFSET: form.get(OFFSET, 0)}
+
+
 def _entry_data(form):
-    """Translate the three measurements into the stored geometry."""
+    """Translate the measurements into the stored geometry."""
     shape = HopperShape(form[SHAPE])
     match shape:
         case HopperShape.TAPERED_BOTTOM:
@@ -40,7 +50,6 @@ def _entry_data(form):
                 TAPER_HEIGHT: form[TAPER_HEIGHT],
                 BOTTOM_WIDTH: 0,
                 BOTTOM_DEPTH: 0,
-                OFFSET: 0,
             }
         case _:
             assert_never(shape)
@@ -49,21 +58,31 @@ def _entry_data(form):
 class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return PelletHopperOptionsFlow()
+
     async def async_step_user(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(
-                title=user_input[CONF_NAME], data=_entry_data(user_input)
+                title=user_input[CONF_NAME], data=_entry_data(user_input), options=_options(user_input)
             )
-        return self.async_show_form(step_id="user", data_schema=self._schema())
+        return self.async_show_form(
+            step_id="user", data_schema=self._schema(),
+        )
 
     async def async_step_reconfigure(self, user_input=None):
         entry = self._get_reconfigure_entry()
         if user_input is not None:
             return self.async_update_reload_and_abort(
-                entry, title=user_input[CONF_NAME], data_updates=_entry_data(user_input)
+                entry,
+                title=user_input[CONF_NAME],
+                data_updates=_entry_data(user_input),
+                options=_options(user_input, entry.options),
             )
         taper_height = entry.data.get(TAPER_HEIGHT, 0)
-        suggested = {**entry.data, STRAIGHT_HEIGHT: entry.data[HEIGHT] - taper_height}
+        suggested = {**entry.data, **entry.options, STRAIGHT_HEIGHT: entry.data[HEIGHT] - taper_height}
         if taper_height == 0:
             suggested.pop(TAPER_HEIGHT, None)
         return self.async_show_form(
@@ -90,4 +109,20 @@ class PelletHopperConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             vol.Required(WIDTH): dimension,
             vol.Required(STRAIGHT_HEIGHT): dimension,
             vol.Required(TAPER_HEIGHT): dimension,
+            vol.Optional(OFFSET, default=0): OFFSET_SELECTOR,
         })
+
+
+class PelletHopperOptionsFlow(config_entries.OptionsFlowWithReload):
+    """Adjust the sensor without changing the hopper dimensions."""
+
+    async def async_step_init(self, user_input=None):
+        entry = self.config_entry
+        if user_input is not None:
+            return self.async_create_entry(title="", data=_options(user_input, entry.options))
+
+        offset = entry.options.get(OFFSET, entry.data.get(OFFSET, 0))
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({vol.Optional(OFFSET, default=offset): OFFSET_SELECTOR}),
+        )

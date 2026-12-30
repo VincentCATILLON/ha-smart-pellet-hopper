@@ -3,36 +3,40 @@
     "step": {
       "user": {
         "title": "Set up a pellet hopper",
-        "description": "Measure inside the hopper. The two heights add up to the total height. The calculation places the full level at the sensor.",
+        "description": "Measure inside the hopper. The two heights add up to the total height.",
         "data": {
           "name": "Hopper name",
           "source": "Distance sensor",
           "shape": "Hopper format",
           "width_cm": "Interior width (cm)",
           "straight_height_cm": "Straight section height (cm)",
-          "taper_height_cm": "Pointed section height (cm)"
+          "taper_height_cm": "Pointed section height (cm)",
+          "offset_cm": "Sensor offset (cm)"
         },
         "data_description": {
           "width_cm": "Measure one side of the square in the straight section.",
           "straight_height_cm": "Measure from the full level to where the walls begin to slope.",
-          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis."
+          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis.",
+          "offset_cm": "Enter the sensor height relative to the full level. Use 5 for a sensor 5 cm above it or −5 for 5 cm below it. Defaults to 0 cm."
         }
       },
       "reconfigure": {
         "title": "Reconfigure the pellet hopper",
-        "description": "Measure inside the hopper. The two heights add up to the total height. The calculation places the full level at the sensor.",
+        "description": "Measure inside the hopper. The two heights add up to the total height.",
         "data": {
           "name": "Hopper name",
           "source": "Distance sensor",
           "shape": "Hopper format",
           "width_cm": "Interior width (cm)",
           "straight_height_cm": "Straight section height (cm)",
-          "taper_height_cm": "Pointed section height (cm)"
+          "taper_height_cm": "Pointed section height (cm)",
+          "offset_cm": "Sensor offset (cm)"
         },
         "data_description": {
           "width_cm": "Measure one side of the square in the straight section.",
           "straight_height_cm": "Measure from the full level to where the walls begin to slope.",
-          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis."
+          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis.",
+          "offset_cm": "Enter the sensor height relative to the full level. Use 5 for a sensor 5 cm above it or −5 for 5 cm below it. Defaults to 0 cm."
         }
       }
     },
@@ -54,6 +58,19 @@
     "shape": {
       "options": {
         "tapered_bottom": "Square top, pointed bottom"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hopper options",
+        "data": {
+          "offset_cm": "Sensor offset (cm)"
+        },
+        "data_description": {
+          "offset_cm": "Enter the sensor height relative to the full level. Use 5 for a sensor 5 cm above it or −5 for 5 cm below it. Defaults to 0 cm."
+        }
       }
     }
   }

@@ -1,5 +1,9 @@
 # Home Assistant
 
+## 0.3.6
+
+- Add an optional sensor offset in centimeters to setup, reconfiguration and hopper options. Saving options reloads both sensors.
+
 ## 0.3.5
 
 Rename the integration to Smart Pellet Hopper and update the HACS repository and documentation links. Existing configurations keep the same integration domain.

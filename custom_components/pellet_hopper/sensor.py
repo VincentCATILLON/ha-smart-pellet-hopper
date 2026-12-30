@@ -61,7 +61,7 @@ class PelletHopperSensor(SensorEntity):
             width=entry.data[WIDTH],
             depth=entry.data[DEPTH],
             height=entry.data[HEIGHT],
-            offset=entry.data[OFFSET],
+            offset=entry.options.get(OFFSET, entry.data.get(OFFSET, 0)),
             taper_height=entry.data.get(TAPER_HEIGHT, 0),
             bottom_width=entry.data.get(BOTTOM_WIDTH, 0),
             bottom_depth=entry.data.get(BOTTOM_DEPTH, 0),

@@ -82,9 +82,11 @@ Select your distance entity and choose **Square top, pointed bottom**. Enter thr
 | Straight section height | From the full level to where the slope starts   |
 | Pointed section height  | From the start of the slope down to the bottom  |
 
-Take both height measurements vertically. They add up to the usable height. The model assumes the sensor points down from the full level and both sides of the square taper to a point.
+Take both height measurements vertically. They add up to the usable height. The model assumes the sensor points down and the square section tapers to a point.
 
-To change the measurements later, open the integration menu and choose **Reconfigure**.
+The optional **Sensor offset** defaults to **0 cm**. Enter a positive value if the sensor sits above the full level or a negative value if it sits below. For example, with a 5 cm offset, a 15 cm reading means the pellets are 10 cm below full. The offset leaves the total capacity unchanged.
+
+Choose **Configure** to adjust the sensor offset alone. To change the measurements later, open the integration menu and choose **Reconfigure**.
 
 ### Example
 

@@ -3,7 +3,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "custom_components/pellet_hopper"))
-from geometry import HopperVolumes, display_fill, display_volume
+from geometry import (
+    HopperGeometry, HopperShape, HopperVolumes, calculate_volumes, display_fill, display_volume,
+)
 
 
 class FillTest(unittest.TestCase):
@@ -20,6 +22,18 @@ class FillTest(unittest.TestCase):
 
 
 class VolumeTest(unittest.TestCase):
+    def test_sensor_offset(self):
+        def hopper(**kwargs):
+            return HopperGeometry(HopperShape.TAPERED_BOTTOM, 30, 30, 20, taper_height=10, **kwargs)
+
+        baseline = calculate_volumes(10, hopper())
+        self.assertEqual(baseline, HopperVolumes(12, 9, 3))
+        self.assertEqual(baseline.fill_percent, 25)
+        for offset in (0, 5, -2.5):
+            self.assertEqual(calculate_volumes(10 + offset, hopper(offset=offset)), baseline)
+        self.assertEqual(calculate_volumes(4, hopper(offset=5)).fill_percent, 100)
+        self.assertEqual(calculate_volumes(25, hopper(offset=5)).fill_percent, 0)
+
     def test_jitter_consumption_and_refill(self):
         previous = None
         for reading, expected in [(27.77, 27.77), (27.64, 27.77), (27.89, 27.77),

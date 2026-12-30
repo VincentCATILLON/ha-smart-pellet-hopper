@@ -1,14 +1,18 @@
 # Home Assistant
 
-## 0.3.7-rc2
+## 0.3.7
 
-- Group hopper type and dimensions into two expanded sections during setup and reconfiguration.
-- Show the diagram and measurement guide directly below the hopper shape selector.
+### Changes since 0.3.6
 
-## 0.3.7-rc1
+- Setup and reconfiguration now group **Hopper type** and **Hopper dimensions** into two collapsible sections, both open by default.
+- A cross-section diagram appears below the shape selector. The dashed teal line marks the full level, and the guide explains how to calculate usable height (B + C).
+- The English and French forms and the README use the same labels for interior width (A), straight section height (B), pointed section height (C) and sensor offset (D).
+- The sensor offset options now show the appropriate diagram for pointed or flat bottoms. Both diagrams are bundled with the integration and work offline.
 
-- Show a dimensioned hopper diagram in setup, reconfiguration and options.
-- Match labels A–D to the measurement fields in English and French. The diagrams are bundled for offline use.
+### Packaging and tests
+
+- The release tool now includes SVG diagrams and marks release candidates as GitHub prereleases.
+- New tests check the diagram labels and their placement in both languages.
 
 ## 0.3.6
 
